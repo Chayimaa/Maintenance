@@ -17,3 +17,14 @@ CREATE TABLE users (
     name varchar(255) not null,
     password varchar(255) not null
 );
+
+DROP TABLE IF EXISTS critique;
+
+CREATE TABLE critique (
+    critique_id int auto_increment,
+    primary key(critique_id),
+    texte text not null,
+    note int not null,
+    nom varchar(255),
+    prenom varchar(255)
+);

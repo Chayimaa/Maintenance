@@ -4,6 +4,7 @@ from flask_cors import CORS
 import request.request as req
 import controller.auth.auth as user
 import controller.attraction as attraction
+import controller.critique as critique
 
 app = Flask(__name__)
 CORS(app)
@@ -67,3 +68,12 @@ def login():
 
     result = jsonify({"token": user.encode_auth_token(list(records[0])[0]), "name": json['name']})
     return result, 200
+
+# Critique
+@app.post('/critique')
+def addCritique():
+    json = request.get_json()
+    retour = critique.add_critique(json)
+    if (retour):
+        return jsonify({"message": "Critique ajoutée.", "result": retour}), 200
+    return jsonify({"message": "Erreur lors de l'ajout de la critique.", "result": retour}), 500
