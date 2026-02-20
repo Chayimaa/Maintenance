@@ -10,11 +10,13 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatButtonModule } from '@angular/material/button';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslationService } from '../Service/translation.service';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSlideToggleModule, MatButtonModule, MatCardModule],
+  imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSlideToggleModule, MatButtonModule, MatCardModule, MatIconModule],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.scss'
 })
@@ -22,10 +24,18 @@ export class AdminComponent {
 
   public formulaireAttractions: FormGroup[] = [];
 
-  constructor(public attractionService: AttractionService, public formBuilder: FormBuilder, private _snackBar: MatSnackBar)
-  {}
+  constructor(
+    public attractionService: AttractionService,
+    public formBuilder: FormBuilder,
+    private _snackBar: MatSnackBar,
+    public translationService: TranslationService
+  ) {}
+
+  translate(key: string): string {
+    return this.translationService.translate(key);
+  }
   
-  public attractions: Observable<AttractionInterface[]> = this.attractionService.getAllAttraction().pipe(tap((attractions:AttractionInterface[]) => {
+  public attractions: Observable<AttractionInterface[]> = this.attractionService.getAllAttraction(false).pipe(tap((attractions:AttractionInterface[]) => {
     attractions.forEach(attraction => {
       this.formulaireAttractions.push(
         new FormGroup({

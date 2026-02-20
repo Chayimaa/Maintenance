@@ -1,0 +1,54 @@
+{
+  "welcome": "Bienvenue sur le site internet du parc d'attraction",
+  "attraction": {
+    "name": "Nom de l'attraction",
+    "description": "Description de l'attraction",
+    "difficulty": "Difficulté de l'attraction / 5",
+    "visible": "Visible",
+    "add": "Ajouter une attraction",
+    "manage": "Gestion des attractions",
+    "edit": "Modifier l'attraction",
+    "new": "Nouvelle attraction",
+    "save": "Enregistrer",
+    "visibleForVisitors": "Visible pour les visiteurs"
+  },
+  "critique": {
+    "title": "Critiques",
+    "add": "Ajouter une critique",
+    "average": "Note moyenne",
+    "noCritiques": "Aucune critique pour le moment",
+    "anonymous": "Anonyme",
+    "yourReview": "Votre avis",
+    "note": "Note",
+    "stars": "étoile",
+    "starsPlural": "étoiles",
+    "firstName": "Prénom (optionnel)",
+    "lastName": "Nom (optionnel)",
+    "anonymousIfEmpty": "Anonyme si vide",
+    "cancel": "Annuler",
+    "send": "Envoyer",
+    "close": "Fermer",
+    "minChars": "Minimum 10 caractères",
+    "textRequired": "Le texte est requis",
+    "minCharsRequired": "Minimum 10 caractères requis",
+    "noteRequired": "La note est requise",
+    "success": "Critique ajoutée avec succès!",
+    "error": "Erreur lors de l'ajout de la critique"
+  },
+  "login": {
+    "title": "Connexion à la page administrateur",
+    "name": "Nom",
+    "password": "Mot de passe",
+    "connect": "Connexion"
+  },
+  "common": {
+    "park": "Parc d'attraction",
+    "logout": "Déconnexion",
+    "language": "Langue",
+    "french": "Français",
+    "english": "English",
+    "required": "est requis",
+    "between": "doit être entre",
+    "and": "et"
+  }
+}

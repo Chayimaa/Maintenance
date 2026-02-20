@@ -8,7 +8,8 @@ COPY --link . ./
 
 RUN pip3 install -r requirements.txt
 
-COPY --link --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint
+COPY --link docker-entrypoint.sh /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh && sed -i 's/\r$//' /docker-entrypoint.sh
 
 # CMD [ "python3", "-m" , "flask", "--debug", "run", "--host=0.0.0.0"]
-ENTRYPOINT [ "docker-entrypoint"]
+ENTRYPOINT [ "/docker-entrypoint.sh"]

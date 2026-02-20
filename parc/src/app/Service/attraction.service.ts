@@ -13,8 +13,8 @@ export class AttractionService {
 
   }
 
-  public getAllAttraction() : Observable<AttractionInterface[]> {
-    const url = "https://api/attraction"
+  public getAllAttraction(visibleOnly: boolean = true) : Observable<AttractionInterface[]> {
+    const url = `https://api/attraction?visible_only=${visibleOnly}`
     const data = this.dataService.getData(url);
     return data as Observable<AttractionInterface[]>;
   }

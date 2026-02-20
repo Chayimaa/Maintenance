@@ -1,43 +1,72 @@
-<mat-card>
+<mat-card class="admin-card">
   <mat-card-header>
-    <mat-card-title>Page administrateur pour <button mat-button (click)="addAttraction()">Ajouter</button>, modifier et supprimer des attractions</mat-card-title>
+    <mat-card-title>
+      <div class="header-content">
+        <span>{{ translate('attraction.manage') }}</span>
+        <button mat-raised-button color="primary" (click)="addAttraction()" class="add-button">
+          <mat-icon>add</mat-icon>
+          {{ translate('attraction.add') }}
+        </button>
+      </div>
+    </mat-card-title>
   </mat-card-header>
   <mat-card-content>
-    <div class="attraction-title">
-      <div class="attraction">
-        <span>Nom de l'attraction</span>
-        <span>Description de l'attraction</span>
-        <span>Difficulté de l'attraction / 5</span>
-        <span>Visible</span>
-      </div>
-    </div>
-    <ng-container *ngIf="attractions | async">
-      <ng-container *ngFor="let formulaireAttraction of formulaireAttractions; let indexForm = index;"
-        [formGroup]="formulaireAttraction"
-        style="display: flex; flex-direction: column;"
-      >
-        <div class="attraction">
-          <mat-form-field class="champ" appearance="fill">
-            <mat-label>Nom</mat-label>
-            <input matInput formControlName="nom">
-          </mat-form-field>
-      
-          <mat-form-field class="champ" appearance="fill">
-            <mat-label>Description</mat-label>
-            <input matInput formControlName="description">
-          </mat-form-field>
-  
-          <mat-form-field class="champ" appearance="fill">
-            <mat-label>Difficulté / 5</mat-label>
-            <input matInput formControlName="difficulte" type="number">
-          </mat-form-field>
+    <div class="attractions-container">
+      <ng-container *ngIf="attractions | async">
+        <mat-card class="attraction-card" *ngFor="let formulaireAttraction of formulaireAttractions; let indexForm = index;"
+          [formGroup]="formulaireAttraction">
+          <mat-card-header>
+            <mat-card-title>
+              {{ formulaireAttraction.get('attraction_id')?.value ? translate('attraction.edit') : translate('attraction.new') }}
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="form-row">
+              <mat-form-field appearance="outline" class="form-field">
+                <mat-label>{{ translate('attraction.name') }}</mat-label>
+                <input matInput formControlName="nom" [placeholder]="translate('attraction.name')">
+                <mat-error *ngIf="formulaireAttraction.get('nom')?.hasError('required')">
+                  {{ translate('attraction.name') }} {{ translate('common.required') }}
+                </mat-error>
+              </mat-form-field>
 
-          <mat-slide-toggle class="champ" formControlName="visible">Element visible</mat-slide-toggle>
+              <mat-form-field appearance="outline" class="form-field">
+                <mat-label>{{ translate('attraction.description') }}</mat-label>
+                <textarea matInput formControlName="description" rows="3" [placeholder]="translate('attraction.description')"></textarea>
+                <mat-error *ngIf="formulaireAttraction.get('description')?.hasError('required')">
+                  {{ translate('attraction.description') }} {{ translate('common.required') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
 
-          <button mat-button (click)="onSubmit(formulaireAttraction)" class="champ">Enregistrer</button>
-        </div>
+            <div class="form-row">
+              <mat-form-field appearance="outline" class="form-field difficulty-field">
+                <mat-label>{{ translate('attraction.difficulty') }}</mat-label>
+                <input matInput formControlName="difficulte" type="number" min="1" max="5" placeholder="1-5">
+                <mat-hint>/ 5</mat-hint>
+                <mat-error *ngIf="formulaireAttraction.get('difficulte')?.hasError('min') || formulaireAttraction.get('difficulte')?.hasError('max')">
+                  {{ translate('attraction.difficulty') }} {{ translate('common.between') }} 1 {{ translate('common.and') }} 5
+                </mat-error>
+              </mat-form-field>
+
+              <div class="toggle-container">
+                <mat-slide-toggle formControlName="visible" color="primary">
+                  <span class="toggle-label">{{ translate('attraction.visibleForVisitors') }}</span>
+                </mat-slide-toggle>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button mat-raised-button color="primary" (click)="onSubmit(formulaireAttraction)" 
+                [disabled]="!formulaireAttraction.valid" class="save-button">
+                <mat-icon>save</mat-icon>
+                {{ translate('attraction.save') }}
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
       </ng-container>
-    </ng-container>
+    </div>
   </mat-card-content>
 </mat-card>
 

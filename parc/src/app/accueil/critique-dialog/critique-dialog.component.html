@@ -1,0 +1,47 @@
+<h2 mat-dialog-title>{{ translate('critique.add') }}</h2>
+<mat-dialog-content>
+  <p class="attraction-name"><strong>{{ data.attraction.nom }}</strong></p>
+  <form [formGroup]="critiqueForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ translate('critique.yourReview') }}</mat-label>
+      <textarea matInput formControlName="texte" rows="4" required></textarea>
+      <mat-hint>{{ translate('critique.minChars') }}</mat-hint>
+      <mat-error *ngIf="critiqueForm.get('texte')?.hasError('required')">
+        {{ translate('critique.textRequired') }}
+      </mat-error>
+      <mat-error *ngIf="critiqueForm.get('texte')?.hasError('minlength')">
+        {{ translate('critique.minCharsRequired') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ translate('critique.note') }}</mat-label>
+      <mat-select formControlName="note" required>
+        <mat-option [value]="1">1 {{ translate('critique.stars') }}</mat-option>
+        <mat-option [value]="2">2 {{ translate('critique.starsPlural') }}</mat-option>
+        <mat-option [value]="3">3 {{ translate('critique.starsPlural') }}</mat-option>
+        <mat-option [value]="4">4 {{ translate('critique.starsPlural') }}</mat-option>
+        <mat-option [value]="5">5 {{ translate('critique.starsPlural') }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="critiqueForm.get('note')?.hasError('required')">
+        {{ translate('critique.noteRequired') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ translate('critique.lastName') }}</mat-label>
+      <input matInput formControlName="nom" [placeholder]="translate('critique.anonymousIfEmpty')">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ translate('critique.firstName') }}</mat-label>
+      <input matInput formControlName="prenom" [placeholder]="translate('critique.anonymousIfEmpty')">
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">{{ translate('critique.cancel') }}</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!critiqueForm.valid">
+    {{ translate('critique.send') }}
+  </button>
+</mat-dialog-actions>

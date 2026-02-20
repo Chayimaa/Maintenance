@@ -1,7 +1,16 @@
-<mat-toolbar>
-  <span><a routerLink="/accueil">Parc d'attraction</a></span>
-  <div *ngIf="authService.isLoggedIn">
-    <button mat-stroked-button (click)="logout()">Déconnexion</button>
+<mat-toolbar class="toolbar">
+  <span><a routerLink="/accueil">{{ translate('common.park') }}</a></span>
+  <div class="toolbar-actions">
+    <mat-form-field appearance="outline" class="language-selector">
+      <mat-label>{{ translate('common.language') }}</mat-label>
+      <mat-select [value]="translationService.getCurrentLanguage()" (selectionChange)="changeLanguage($event.value)">
+        <mat-option value="fr">{{ translate('common.french') }}</mat-option>
+        <mat-option value="en">{{ translate('common.english') }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <div *ngIf="authService.isLoggedIn">
+      <button mat-stroked-button (click)="logout()">{{ translate('common.logout') }}</button>
+    </div>
   </div>
 </mat-toolbar>
 

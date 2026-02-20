@@ -1,8 +1,85 @@
-.formulaire {
-  display: flex;
-  flex-direction: column;
-  width: fit-content;
-  margin-top: 25px;
-  margin-left: auto;
-  margin-right: auto;
+.login-card {
+  max-width: 450px;
+  margin: 60px auto;
+  background: var(--primary-gradient);
+  color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-xl);
+  animation: fadeIn 0.6s ease-out;
+  overflow: hidden;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+  }
+
+  mat-card-header {
+    position: relative;
+    z-index: 1;
+    padding: 40px 30px 30px;
+
+    mat-card-title {
+      color: white;
+      font-size: 28px;
+      text-align: center;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      &::before {
+        content: '🔐';
+        font-size: 32px;
+      }
+    }
+  }
+
+  mat-card-content {
+    background: white;
+    padding: 40px;
+    margin: 0 -16px -16px -16px;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .full-width {
+      width: 100%;
+    }
+
+    button {
+      margin-top: 8px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      background: var(--primary-gradient);
+      color: white;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+  }
 }

@@ -1,0 +1,54 @@
+{
+  "welcome": "Welcome to the theme park website",
+  "attraction": {
+    "name": "Attraction name",
+    "description": "Attraction description",
+    "difficulty": "Difficulty / 5",
+    "visible": "Visible",
+    "add": "Add an attraction",
+    "manage": "Attraction management",
+    "edit": "Edit attraction",
+    "new": "New attraction",
+    "save": "Save",
+    "visibleForVisitors": "Visible to visitors"
+  },
+  "critique": {
+    "title": "Reviews",
+    "add": "Add a review",
+    "average": "Average rating",
+    "noCritiques": "No reviews yet",
+    "anonymous": "Anonymous",
+    "yourReview": "Your review",
+    "note": "Rating",
+    "stars": "star",
+    "starsPlural": "stars",
+    "firstName": "First name (optional)",
+    "lastName": "Last name (optional)",
+    "anonymousIfEmpty": "Anonymous if empty",
+    "cancel": "Cancel",
+    "send": "Send",
+    "close": "Close",
+    "minChars": "Minimum 10 characters",
+    "textRequired": "Text is required",
+    "minCharsRequired": "Minimum 10 characters required",
+    "noteRequired": "Rating is required",
+    "success": "Review added successfully!",
+    "error": "Error adding review"
+  },
+  "login": {
+    "title": "Administrator login",
+    "name": "Name",
+    "password": "Password",
+    "connect": "Login"
+  },
+  "common": {
+    "park": "Theme Park",
+    "logout": "Logout",
+    "language": "Language",
+    "french": "Français",
+    "english": "English",
+    "required": "is required",
+    "between": "must be between",
+    "and": "and"
+  }
+}

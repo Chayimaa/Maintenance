@@ -1,21 +1,54 @@
-<mat-card>
+<mat-card class="main-card">
   <mat-card-header>
-    <mat-card-title>Bienvenue sur le site internet du parc d'attraction</mat-card-title>
+    <mat-card-title>{{ translate('welcome') }}</mat-card-title>
   </mat-card-header>
   <mat-card-content>
-    <div class="attraction-title">
-      <div class="attraction">
-        <span>Nom de l'attraction</span>
-        <span>Description de l'attraction</span>
-        <span>Difficulté de l'attraction / 5</span>
-      </div>
+    <div class="attractions-container">
+      <ng-container *ngFor="let attractionData of attractionsWithCritiques | async;">
+        <mat-card class="attraction-card">
+          <mat-card-header>
+            <mat-card-title>{{ attractionData.nom }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="description">{{ attractionData.description }}</p>
+            <p class="difficulty-info">{{ translate('attraction.difficulty') }}: {{ attractionData.difficulte }} / 5</p>
+            
+            <div class="critiques-section">
+              <h4>{{ translate('critique.title') }}</h4>
+              <div *ngIf="attractionData.critiques.length > 0; else noCritiques">
+                <div class="average-note">
+                  <mat-icon>star</mat-icon>
+                  <span>{{ translate('critique.average') }}: {{ attractionData.averageNote }} / 5</span>
+                </div>
+                <div class="critiques-list">
+                  <div *ngFor="let critique of attractionData.critiques" class="critique-item">
+                    <div class="critique-header">
+                      <span class="critique-author">
+                        {{ critique.nom && critique.prenom ? critique.prenom + ' ' + critique.nom : translate('critique.anonymous') }}
+                      </span>
+                      <span class="critique-note">
+                        <mat-icon *ngFor="let i of [1,2,3,4,5]" 
+                          [class.filled]="i <= critique.note">star</mat-icon>
+                      </span>
+                    </div>
+                    <p class="critique-text">{{ critique.texte }}</p>
+                    <span class="critique-date" *ngIf="critique.date_creation">
+                      {{ critique.date_creation | date:'dd/MM/yyyy' }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <ng-template #noCritiques>
+                <p class="no-critiques">{{ translate('critique.noCritiques') }}</p>
+              </ng-template>
+              <button mat-raised-button color="primary" (click)="openCritiqueDialog(attractionData)" class="add-critique-btn">
+                <mat-icon>add_comment</mat-icon>
+                {{ translate('critique.add') }}
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </ng-container>
     </div>
-    <ng-container *ngFor="let attraction of attractions | async;">
-      <div class="attraction">
-        <span>{{attraction.nom}}</span>
-        <span>{{attraction.description}}</span>
-        <span>{{attraction.difficulte}} / 5</span>
-      </div>
-    </ng-container>
   </mat-card-content>
 </mat-card>

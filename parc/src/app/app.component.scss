@@ -1,5 +1,63 @@
-mat-toolbar {
+.toolbar {
+  background: var(--primary-gradient);
+  color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 0 24px;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 64px;
+
+  a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 20px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &::before {
+      content: '🎢';
+      font-size: 24px;
+    }
+
+    &:hover {
+      transform: scale(1.05);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .language-selector {
+      width: 160px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+
+      &:hover {
+        box-shadow: var(--shadow-md);
+      }
+    }
+
+    button {
+      border-radius: 8px;
+      font-weight: 500;
+      transition: var(--transition);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+    }
+  }
 }
